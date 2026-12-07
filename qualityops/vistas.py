@@ -72,7 +72,7 @@ def vista_centro_pruebas(carpeta: Path) -> None:
     st.dataframe([{"estado": ICONOS.get(c["estado"], "") + " " + c["estado"], "id": c["id"], "tipo": c["tipo"],
                    "técnica": c.get("tecnica", ""), "descripción": c["descripcion"], "entrada": c["entrada"],
                    "pasos": c["pasos"], "esperado": c["esperado"], "obtenido": c["obtenido"]} for c in casos],
-                 use_container_width=True, hide_index=True)
+                 width="stretch", hide_index=True)
 
 
 # --------------------------------------------------------------------------
@@ -91,17 +91,17 @@ def vista_seguridad(carpeta: Path) -> None:
         st.info("Aún no hay escaneo: presiona «Escanear vulnerabilidades».")
         return
     st.markdown(f"### Gate de seguridad: {'✅ APROBADO' if r['gate']['aprobado'] else '❌ BLOQUEADO'}")
-    st.dataframe(r["gate"]["criterios"], use_container_width=True, hide_index=True)
+    st.dataframe(r["gate"]["criterios"], width="stretch", hide_index=True)
     c1, c2, c3 = st.columns(3)
     c1.metric("Hallazgos en código", len(r["codigo"]))
     c2.metric("Vulnerabilidades en dependencias", len(r["dependencias"]))
     c3.metric("Secretos", len(r["secretos"]))
     if r["codigo"]:
         st.markdown("**Código (Bandit)**")
-        st.dataframe(r["codigo"], use_container_width=True, hide_index=True)
+        st.dataframe(r["codigo"], width="stretch", hide_index=True)
     if r["dependencias"]:
         st.markdown("**Dependencias (pip-audit)**")
-        st.dataframe(r["dependencias"], use_container_width=True, hide_index=True)
+        st.dataframe(r["dependencias"], width="stretch", hide_index=True)
     ia = r.get("ia", {})
     st.markdown(f"**Análisis de IA — fuente: {ia.get('fuente')}**")
     if ia.get("texto"):
@@ -141,4 +141,4 @@ def vista_hipervisor(carpeta: Path) -> None:
                 f"{r['proxmox'].get('version')} · nodo {r['nodo']} · CT {r['vmid']} · {r['generado']}")
     filas = r["verificaciones"] + r.get("ciclo_de_vida", {}).get("verificaciones", [])
     st.dataframe([{"": "✅" if c["ok"] else "❌", "verificación": c["verificacion"], "detalle": c["detalle"]}
-                  for c in filas], use_container_width=True, hide_index=True)
+                  for c in filas], width="stretch", hide_index=True)

@@ -53,14 +53,14 @@ if m is None:
 with resumen:
     if gate:
         st.subheader(f"Quality gate: {'APROBADO' if gate['aprobado'] else 'BLOQUEADO'}")
-        st.dataframe(gate["criterios"], use_container_width=True)
+        st.dataframe(gate["criterios"], width="stretch")
     matriz = resumen_matriz(MATRIZ)
     st.subheader("Grado de cumplimiento de los requisitos")
     # Sin "delta": la flecha de Streamlit indica un cambio, y aquí es un porcentaje fijo.
     st.metric("Requisitos que cumplen", f"{matriz['por_estado'].get('Cumple', 0)} / {matriz['total']} "
               f"({matriz['pct_cumple']} %)")
     st.bar_chart(matriz["por_estado"])
-    st.dataframe(matriz["filas"], use_container_width=True)
+    st.dataframe(matriz["filas"], width="stretch")
 
 with producto:
     prod = m["producto"]
@@ -72,7 +72,7 @@ with producto:
     st.subheader("Cobertura por archivo (%)")
     st.bar_chart({a["archivo"]: a["pct"] for a in prod["cobertura"]["por_archivo"]})
     st.subheader("Funciones más complejas")
-    st.dataframe(sorted(prod["complejidad"]["funciones"], key=lambda f: -f["cc"])[:10], use_container_width=True)
+    st.dataframe(sorted(prod["complejidad"]["funciones"], key=lambda f: -f["cc"])[:10], width="stretch")
 
 with proceso:
     proc = m["proceso"]
@@ -81,7 +81,7 @@ with proceso:
     c2.metric("MTTR (mediana)", f"{proc['mttr']['mediana_h']} h", f"n = {proc['mttr']['n']}")
     c3.metric("Eficacia de pruebas (críticos)", f"{proc['eficacia_pruebas']['criticos']['pct']} %")
     st.subheader("Defectos minados del historial de Git")
-    st.dataframe(m["defectos"]["defectos"], use_container_width=True)
+    st.dataframe(m["defectos"]["defectos"], width="stretch")
 
 with proyecto:
     proy = m["proyecto"]
@@ -90,12 +90,12 @@ with proyecto:
     c2.metric("Desviación total", f"{proy['desviacion']['desviacion_pct']} %")
     c3.metric("Tareas a tiempo", f"{proy['plazos']['pct_a_tiempo']} %")
     st.subheader("Estimado vs real por módulo (horas)")
-    st.dataframe(tabla_desviacion(m), use_container_width=True)
+    st.dataframe(tabla_desviacion(m), width="stretch")
 
 with estimacion:
     st.subheader("Cuatro técnicas de estimación vs horas reales")
     filas = tabla_estimacion(m)
-    st.dataframe(filas, use_container_width=True)
+    st.dataframe(filas, width="stretch")
     st.bar_chart({f["técnica"]: f["horas"] for f in filas if f["horas"] is not None})
 
 with tab_ia:
@@ -109,4 +109,4 @@ with tab_ia:
         if ia.get("texto_llm"):
             st.markdown(ia["texto_llm"])
         st.subheader("Verificaciones de coherencia")
-        st.dataframe(ia["verificaciones"], use_container_width=True)
+        st.dataframe(ia["verificaciones"], width="stretch")
