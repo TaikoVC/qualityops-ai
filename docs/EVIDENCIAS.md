@@ -77,3 +77,43 @@ Nombre de archivo: `evidence/E##_descripcion_AAAA-MM-DD_HHMM.png`. Una fila por 
 | E19 | **Plantilla en el CI de otro repositorio**: fork de python-slugify, job «calidad» BLOQUEADO por CC 34, informe NO LIBERAR, IA no configurada | `evidence/E19_fork_slugify_ci_bloqueado_2026-10-08.png`, `evidence/E19b_fork_slugify_actions_2026-10-08.png` | 2026-10-08 | 622d426 (fork) | RNF-06, PRG-08 |
 | E13 | Reporte final en la plantilla UTCJ (PDF y DOCX) | `docs/reporte/Reporte_QualityOps_AI_Ivan_Valle.docx` y `.pdf` | 2026-10-08 | T21 | DOC-01..09, CAL-03, CAL-04, CAL-06, CAL-08 |
 | E14 | Matriz de cumplimiento final | | | | CAL-01 |
+| E30a | Requisitos de la laptop: Windows 11 Pro, WSL2 activo, 436 GB libres, VirtualBox instalado | `evidence/E30a_requisitos_laptop_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30b2 | Configuración de la VM verificada y arranque | `evidence/E30b2_vm_configuracion_y_arranque_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30b | Creación de la VM pve-qualityops con VBoxManage (infraestructura como código) | `evidence/E30b_vm_creada_vboxmanage_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30c | Instalador de Proxmox: sin aceleración KVM (consecuencia de WSL2, D22) | `evidence/E30c_aviso_sin_aceleracion_kvm_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30d | Red solo anfitrión con IP 192.168.56.1 y modo promiscuo allow-all | `evidence/E30d_red_solo_anfitrion_promisc_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30e | Instalador: tarjetas fijadas nic0 (solo anfitrión) y nic1 (NAT) | `evidence/E30e_instalador_tarjetas_nic0_nic1_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30f | Instalador: resumen (192.168.56.10/24, ext4) | `evidence/E30f_instalador_resumen_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30g | Panel de Proxmox: nodo, almacenamientos local/local-lvm y zona de red | `evidence/E30g_panel_proxmox_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30h | SSH a Proxmox: pveversion 9.2.2 y vmbr0 | `evidence/E30h_ssh_pveversion_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30i2 | Repositorio sin suscripción y búsqueda de la plantilla Debian 13 | `evidence/E30i2_repositorio_gratuito_y_plantilla_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30i | Red con NAT: ruta por defecto 10.0.3.2 y ping a internet | `evidence/E30i_red_nat_ruta_y_ping_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30j2 | Contenedor con red, Python 3.13 y git | `evidence/E30j2_contenedor_red_python_git_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30j | Contenedor 200 amd64 creado y en ejecución | `evidence/E30j_contenedor_amd64_creado_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30k | Panel de Proxmox con el CT 200 qualityops-api | `evidence/E30k_panel_proxmox_ct200_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E30l | Error real: plantilla arm64, el contenedor no arrancó | `evidence/E30l_error_plantilla_arm64_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor e hiperconvergencia |
+| E31a | Usuario qa@pve con token y permisos mínimos (sin mostrar el secreto) | `evidence/E31a_usuario_qa_minimo_privilegio_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31b2 | Certificado raíz de Proxmox copiado a infra/ | `evidence/E31b2_certificado_ca_copiado_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31b | API de QualityOps desplegada como servicio systemd en el contenedor | `evidence/E31b_api_desplegada_en_contenedor_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31c | Verificación de hiperconvergencia: 7/7 OK, COMUNICACIÓN VERIFICADA | `evidence/E31c_verificacion_hiperconvergencia_cli_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31d | Pruebas de API y servicios contra el Proxmox real: 5 passed | `evidence/E31d_pytest_hipervisor_vivo_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31e | Ciclo de vida por API: detener y arrancar el contenedor | `evidence/E31e_ciclo_de_vida_detener_iniciar_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31f | Swagger UI de la API dentro del contenedor | `evidence/E31f_swagger_api_en_contenedor_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31g2 | Dashboard, pestaña Hipervisor: 9/9 verificaciones en OK | `evidence/E31g2_dashboard_hipervisor_verificado_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E31g | Dashboard, pestaña Hipervisor: salida del comando con recuperación en 16.7 s | `evidence/E31g_dashboard_hipervisor_salida_2026-11-14.png` | 2026-11-14 | T30 | Hipervisor, seguridad (mínimo privilegio) |
+| E32a2 | Pestaña Seguridad con el gate BLOQUEADO | `evidence/E32a2_seguridad_v101_bloqueado_dashboard_2026-11-14.png` | 2026-11-14 | T30 | Pruebas de seguridad |
+| E32a | Seguridad de v1.0.1: Bandit 2 medios y 9 bajos, pillow 12.3.0 con 42 vulnerabilidades, gate BLOQUEADO | `evidence/E32a_seguridad_v101_bloqueado_cli_2026-11-14.png` | 2026-11-14 | T30 | Pruebas de seguridad |
+| E32b2 | IA: hallazgos bajos aceptables y su justificación | `evidence/E32b2_analisis_ia_bajos_aceptables_2026-11-14.png` | 2026-11-14 | T30 | Pruebas de seguridad |
+| E32b | Análisis de los hallazgos con IA (Gemini) | `evidence/E32b_analisis_ia_seguridad_2026-11-14.png` | 2026-11-14 | T30 | Pruebas de seguridad |
+| E32c | Seguridad después de corregir: gate APROBADO (y 6 pruebas que dependían del entorno) | `evidence/E32c_seguridad_aprobado_y_pruebas_dependientes_del_entorno_2026-11-14.png` | 2026-11-14 | T30 | Pruebas de seguridad |
+| E32d2 | Lista de Actions con el PR #49 en rojo | `evidence/E32d2_actions_pr49_rojo_2026-11-14.png` | 2026-11-14 | PR #49 | Pruebas de seguridad |
+| E32d | PR #49: quality gate aprobado y gate de seguridad BLOQUEADO | `evidence/E32d_summary_pr49_gate_seguridad_bloqueado_2026-11-14.png` | 2026-11-14 | PR #49 | Pruebas de seguridad |
+| E32e2 | Ejecución del PR #49 en verde | `evidence/E32e2_actions_pr49_verde_2026-11-15.png` | 2026-11-15 | PR #49 | Pruebas de seguridad |
+| E32e | PR #49 con los dos gates APROBADOS (125/130, 82.49 %, CC 10) | `evidence/E32e_summary_pr49_ambos_gates_aprobados_2026-11-15.png` | 2026-11-15 | PR #49 | Pruebas de seguridad |
+| E33a | Prueba manual unitaria CP-MAN-01: evaluar() con CC 11 da aprobado = False | `evidence/E33a_manual_unitaria_gate_cc11_2026-11-14.png` | 2026-11-14 | T30 | Pruebas manuales |
+| E33b | Prueba manual de integración CP-MAN-02: API del contenedor y gate local dan APROBADO | `evidence/E33b_manual_integracion_api_contenedor_2026-11-14.png` | 2026-11-14 | T30 | Pruebas manuales |
+| E33e | Prueba exploratoria CP-MAN-05: 4 entradas inválidas responden 422 | `evidence/E33e_manual_exploratoria_entradas_invalidas_2026-11-14.png` | 2026-11-14 | T30 | Pruebas manuales |
+| E33f | Defecto 7 encontrado en prueba manual de sistema: TypeError en el dashboard | `evidence/E33f_defecto7_typeerror_dashboard_hipervisor_2026-11-14.png` | 2026-11-14 | T30 | Pruebas manuales |
+| E33g | Defecto 8 encontrado en prueba manual: el servicio no volvió tras arrancar el contenedor | `evidence/E33g_defecto8_arranque_no_recupera_2026-11-14.png` | 2026-11-14 | T30 | Pruebas manuales |
+| E34d | Suite automatizada completa en la laptop: 122 passed, 5 skipped; ruff limpio | `evidence/E34d_pytest_suite_completa_ruff_2026-11-14.png` | 2026-11-14 | T30 | Pruebas automatizadas |
+| E35 | Reporte de pruebas, hipervisor y seguridad (versión final del autor) | `docs/reporte/RA_Reporte_Pruebas_Ivan_Valle.docx` | 2026-11-14 | T30 | Pruebas, hipervisor y seguridad |
