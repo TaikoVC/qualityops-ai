@@ -96,22 +96,32 @@ def es_codigo_de_producto(ruta: str) -> bool:
 # --------------------------------------------------------------------------
 # Lectura del historial
 # --------------------------------------------------------------------------
+def campo_de_calidad(cuerpo: str, clave: str) -> str:
+    """Valor de una línea «Clave: valor» del cuerpo del commit (la última si se repite); '' si no está."""
+    valores = re.findall(rf"^[ \t]*{re.escape(clave)}[ \t]*:[ \t]*(.+?)[ \t]*\r?$", cuerpo,
+                         re.MULTILINE | re.IGNORECASE)
+    return valores[-1] if valores else ""
+
+
 def _commits(repo) -> list[dict]:
     """Commits sin merges, con fecha, asunto y trailers de calidad."""
     formato = SEP_CAMPO.join([
         "%H", "%aI", "%s",
-        "%(trailers:key=Severidad,valueonly,separator=%x2C)",
-        "%(trailers:key=Detectado-en,valueonly,separator=%x2C)",
+        # Cuerpo completo (%b) en lugar de %(trailers): git solo reconoce el bloque de trailers si
+        # TODAS sus líneas tienen «Clave: valor», y una línea «Refs #30» (sin dos puntos) lo anulaba;
+        # así se perdieron la severidad y la fase de los defectos de T30 (defecto 10).
+        "%b",
     ]) + SEP_REGISTRO
     salida = _git(repo, "log", "--no-merges", f"--format={formato}", "HEAD")
     commits = []
     for registro in salida.split(SEP_REGISTRO):
         campos = registro.strip("\n").split(SEP_CAMPO)
-        if len(campos) != 5:
+        if len(campos) != 4:
             continue
-        h, fecha, asunto, severidad, fase = campos
+        h, fecha, asunto, cuerpo = campos
         commits.append({"hash": h, "fecha": _fecha(fecha), "asunto": asunto,
-                        "severidad": _normalizar(severidad), "fase": _normalizar(fase)})
+                        "severidad": _normalizar(campo_de_calidad(cuerpo, "Severidad")),
+                        "fase": _normalizar(campo_de_calidad(cuerpo, "Detectado-en"))})
     return commits
 
 

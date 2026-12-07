@@ -61,6 +61,21 @@ jobs:
           python -m qualityops.report --metricas reports/metrics.json
           cat reports/quality_report.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Cobertura en formato XML para SonarQube (sin las E2E, que no ejecutan código en este proceso)
+        # T35: Sonar lee la cobertura de coverage.xml (Cobertura) y los resultados de junit.xml.
+        if: always()
+        run: >
+          python -m pytest -q -p no:cacheprovider -m "not e2e"
+          --cov=. --cov-report=xml:reports/coverage.xml
+          --junitxml=reports/junit.xml
+
+      - name: Análisis estático con SonarQube Cloud (bugs, vulnerabilidades, code smells, duplicación)
+        # T35: el Quality Gate de Sonar se suma al de QualityOps. Requiere el secreto SONAR_TOKEN.
+        if: always() && hashFiles('reports/coverage.xml') != ''
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
       - name: Publicar los resultados como artefacto descargable
         if: always()
         uses: actions/upload-artifact@v4

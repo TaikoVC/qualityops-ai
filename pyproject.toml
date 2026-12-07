@@ -20,6 +20,7 @@ markers = [
     "usabilidad: la interfaz gráfica guía al usuario y responde",
     "seguridad: controles de seguridad de la API y del cliente del hipervisor",
     "hipervisor: requiere Proxmox VE real (variables PVE_*); se omite si no están",
+    "e2e: de punta a punta en un navegador real con Selenium (Chrome headless); se omite sin Chrome",
 ]
 
 [tool.ruff]

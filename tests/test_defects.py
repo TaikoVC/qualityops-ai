@@ -20,7 +20,7 @@ import subprocess
 
 import pytest
 
-from qualityops.defects import es_codigo_de_producto, minar_defectos
+from qualityops.defects import campo_de_calidad, es_codigo_de_producto, minar_defectos
 
 
 def git(repo, *args, fecha=None):
@@ -59,7 +59,7 @@ def repo(tmp_path):
 
     git(r, "switch", "-c", "pr1")
     escribir(r, "app/calc.py", "def dividir(a, b):\n    return a / b\n")
-    commit(r, "fix(calc): dividir usaba multiplicación\n\nSeveridad: Crítica\nDetectado-en: pruebas",
+    commit(r, "fix(calc): dividir usaba multiplicación\n\nSeveridad: Crítica\nDetectado-en: pruebas\nRefs #1",
            d.format("13:00"))
     git(r, "switch", "main")
     git(r, "merge", "--no-ff", "pr1", "-m", "Merge pull request #1", fecha=d.format("14:30"))
@@ -123,3 +123,11 @@ def test_regla_de_codigo_de_producto():
     assert not es_codigo_de_producto("tests/test_defects.py")
     assert not es_codigo_de_producto("README.md")
     assert not es_codigo_de_producto(".venv/lib/x.py")
+
+
+def test_campo_de_calidad_aunque_el_bloque_no_sea_de_trailers():
+    """Defecto 10: «Refs #30» sin dos puntos anulaba los trailers para git; el campo se lee igual."""
+    cuerpo = "Detalle.\n\nSeveridad: menor\r\nDetectado-en: pruebas\nEvidencia: e.png\nRefs #30\n"
+    assert campo_de_calidad(cuerpo, "Severidad") == "menor"
+    assert campo_de_calidad(cuerpo, "Detectado-en") == "pruebas"
+    assert campo_de_calidad("sin campos", "Severidad") == ""

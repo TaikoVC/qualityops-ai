@@ -104,3 +104,15 @@ def test_cp_seg_04_metodos_no_permitidos():
     """CP-SEG-04: los endpoints solo aceptan su método (DELETE /gate -> 405)."""
     assert cliente.delete("/gate").status_code == 405
     assert cliente.post("/salud").status_code == 405
+
+
+def test_version_coincide_con_changelog():
+    """La versión que reporta la API es la última publicada en CHANGELOG.md (defecto 9)."""
+    import re
+    from pathlib import Path
+
+    from qualityops import __version__
+    changelog = (Path(__file__).resolve().parent.parent / "CHANGELOG.md").read_text(encoding="utf-8")
+    publicada = re.search(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.MULTILINE).group(1)
+    assert __version__ == publicada
+    assert TestClient(app).get("/version").json()["qualityops"] == publicada

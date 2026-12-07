@@ -3,7 +3,7 @@
 Documento de traspaso: resume el estado del proyecto y las reglas de trabajo para continuar en una conversación nueva sin
 perder contexto. Actualizarlo al cerrar cada etapa.
 
-Última actualización: 2026-12-06.
+Última actualización: 2026-12-06 (etapa 3, T35).
 
 ---
 
@@ -32,6 +32,7 @@ La herramienta se analiza a sí misma y también se puede aplicar a otros reposi
 |---|---|---|
 | 1 (oct 2026) | Métricas de producto, proceso y proyecto; 4 técnicas de estimación; quality gate en CI; AI Advisor; dashboard; demostración en python-slugify | `docs/reporte/Reporte_QualityOps_AI_Ivan_Valle.docx` / `.pdf` |
 | 2 (nov 2026) | Pruebas manuales y automatizadas por tipo, técnicas, documentación de casos, API y servicios con hipervisor e hiperconvergencia (Proxmox VE) y pruebas de seguridad | `docs/reporte/RA_Reporte_Pruebas_Ivan_Valle.docx` (versión final editada por Ivan) |
+| 3 (dic 2026) | Informe técnico de calidad: SonarQube Cloud en el CI, 8 pruebas E2E con Selenium, defectos 9 y 10, dictamen GO para 1.2.0; presentación ejecutiva | `docs/reporte/Informe_Tecnico_Calidad_QualityOps_Ivan_Valle.docx` y `Presentacion_Ejecutiva_QualityOps_Ivan_Valle.pptx` (generadores en `docs/reporte/t35/`) |
 
 ## 3. Estructura y módulos
 
@@ -89,7 +90,7 @@ Para cifras actuales, ejecutar el programa; no copiarlas de aquí.
 2. **Nada se da por funcionando hasta que Ivan lo ejecuta** y manda la captura o la salida.
 3. **Cada cambio pasa por Git con rama y Pull Request.** Commits con Conventional Commits. Las correcciones de defectos usan
    `fix(...)` con *trailers* en el último párrafo: `Severidad: critica|mayor|menor`, `Detectado-en: revision|pruebas|produccion`,
-   `Evidencia: evidence/...` y `Refs #N`.
+   `Evidencia: evidence/...` y `Refs: #N` (con dos puntos; sin ellos git ignora los trailers, defecto 10).
 4. **Mantener al día** la matriz (`docs/MATRIZ_CUMPLIMIENTO.md`), el Kanban (una tarjeta o issue por tarea), `docs/DECISIONES.md`,
    `docs/EVIDENCIAS.md`, `docs/AI_LOG.md`, `data/time_log.csv` y `CHANGELOG.md`.
 5. **Código comentado:** cabecera de cada módulo, docstrings y el motivo de cada regla no obvia.
@@ -116,11 +117,17 @@ Para cifras actuales, ejecutar el programa; no copiarlas de aquí.
   Cada sección va primero al grano y luego desarrolla.
 - Una línea en blanco entre temas; evitar páginas más de 50 % vacías; los capítulos empiezan en página nueva cuando se pueda.
 
-## 7. Pendientes al 2026-12-06
+## 7. Pendientes al 2026-12-06 (después de T35)
 
-- [ ] PR de documentación de T30 (en la carpeta, sin commit): `CHANGELOG.md` 1.1.0, decisiones D22–D26, evidencias E30–E35,
-      bitácora de IA, fila T30 de `data/time_log.csv` y las capturas `E32e`/`E32e2`.
-- [ ] `docs/GUION_DEMO.md` (tarjeta T24) y este archivo (`docs/CONTEXTO_PROYECTO.md`).
-- [ ] Opcional: cerrar los issues #21–#27, que están en Done pero siguen abiertos.
-- [ ] Demostración de la etapa 2: pospuesta; guion en `docs/GUION_DEMO.md`.
-- [ ] Siguiente etapa: más documentación y nuevos requerimientos (por definir con Ivan).
+- [x] T30 cerrado (PR #51).
+- [ ] Merge del PR #53 (T35) y tag v1.2.0: subir `__version__` y `CHANGELOG.md` juntos (la prueba los compara).
+- [ ] Ejecutar las pruebas del hipervisor antes del tag (no corren en el CI).
+- [ ] Registrar las horas reales de T35 en `data/time_log.csv` y mover el issue #52 en el Kanban.
+- [ ] Acciones del informe: E2E para Seguridad e Hipervisor; Swagger UI sin CDN; avisos de obsolescencia de FastAPI.
+- [ ] Demostración pendiente (guion en `docs/GUION_DEMO.md`).
+
+## 8. Herramientas de calidad (etapa 3)
+
+- SonarQube Cloud: organización `taikovc`, proyecto `TaikoVC_qualityops-ai`, credencial de GitHub Actions con nombre SONAR_TOKEN; Quality Gate «Sonar way» (código nuevo: cobertura ≥ 80 %, duplicación ≤ 3 %).
+- Selenium: `python -m pytest -m e2e -v`; capturas en `reports/e2e/`. En Windows (Edge) Selenium Manager descarga Chrome de pruebas.
+- Ivan usa **cmd** y el Python global: `python -m ruff`, `python -m pytest`. Mensajes de commit preparados en `reports\msg*.txt` con `git commit -F`.

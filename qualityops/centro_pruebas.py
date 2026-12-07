@@ -44,6 +44,7 @@ TIPOS = {
     "usabilidad": "El dashboard guía al usuario, no muestra errores y responde rápido",
     "seguridad": "Validación de entradas, token, encabezados, TLS y escáner de vulnerabilidades",
     "hipervisor": "API de Proxmox VE y servicio en el contenedor (requiere la VM encendida)",
+    "e2e": "Selenium: Chrome real usa el dashboard y Swagger como lo haría una persona",
 }
 
 RAIZ = Path(__file__).resolve().parent.parent
