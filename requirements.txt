@@ -17,3 +17,5 @@ bandit==1.9.4
 pip-audit==2.10.1
 detect-secrets==1.5.0
 defusedxml==0.7.1
+# T35 (pruebas E2E en navegador real), fijada el 2026-12-07. Selenium Manager descarga el driver de Chrome.
+selenium==4.54.0

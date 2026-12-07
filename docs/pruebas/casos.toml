@@ -500,3 +500,87 @@ descripcion = "Se detectan identificadores (CVE, reglas) que la IA inventa"
 entrada = "texto de IA con un CVE que no está en los hallazgos"
 pasos = "ids_inventados(texto, resultado)"
 esperado = "devuelve el CVE inventado"
+
+# ---------------------------------------------------------------- Pruebas E2E con Selenium (T35)
+# Chrome real (headless) contra el dashboard y la API levantados por la prueba (tests/e2e/).
+# Cada prueba guarda su captura en reports/e2e/ (artefacto «reportes-calidad» en el CI).
+
+[[caso]]
+id = "CP-E2E-01"
+tipo = "sistema"
+tecnica = "humo + interfaz gráfica (Selenium)"
+modo = "automatico"
+descripcion = "El dashboard abre en Chrome y lee el metrics.json indicado"
+entrada = "Streamlit con reportes de prueba (commit abc1234)"
+pasos = "1) levantar streamlit run app.py  2) Chrome abre la URL  3) esperar título y pestañas"
+esperado = "Título visible, «commit abc1234» en pantalla, sin Traceback"
+
+[[caso]]
+id = "CP-E2E-02"
+tipo = "sistema"
+tecnica = "navegación (Selenium)"
+modo = "automatico"
+descripcion = "Las 9 pestañas del dashboard existen y cada una se puede seleccionar"
+entrada = "Dashboard abierto"
+pasos = "1) leer los elementos role=tab  2) hacer clic en cada pestaña  3) verificar aria-selected=true"
+esperado = "9 pestañas, todas seleccionables, sin Traceback"
+
+[[caso]]
+id = "CP-E2E-03"
+tipo = "sistema"
+tecnica = "interfaz gráfica (Selenium)"
+modo = "automatico"
+descripcion = "La pestaña Resumen muestra el dictamen del quality gate y el cumplimiento"
+entrada = "gate.json con aprobado = true; matriz de 4 requisitos"
+pasos = "1) abrir «Resumen y cumplimiento»  2) buscar el dictamen"
+esperado = "«Quality gate: APROBADO» y «Requisitos que cumplen» visibles"
+
+[[caso]]
+id = "CP-E2E-04"
+tipo = "sistema"
+tecnica = "interfaz gráfica (Selenium)"
+modo = "automatico"
+descripcion = "La pestaña Producto muestra cobertura y densidad de defectos del metrics.json"
+entrada = "metrics.json con cobertura 90.0 % y densidad 10.0 def/KLOC"
+pasos = "1) abrir «Producto»  2) leer las tarjetas de métricas"
+esperado = "«90.0 %» y «10.0 def/KLOC» visibles"
+
+[[caso]]
+id = "CP-E2E-05"
+tipo = "sistema"
+tecnica = "flujo de usuario de punta a punta (Selenium)"
+modo = "automatico"
+descripcion = "Desde el Centro de pruebas, elegir «humo», presionar Ejecutar y ver los resultados"
+entrada = "Tipo de prueba = humo"
+pasos = "1) abrir «Centro de pruebas»  2) elegir humo en el selector  3) clic en «Ejecutar pruebas»  4) esperar resultados"
+esperado = "«Última ejecución: humo» con Aprobadas y Fallidas + errores visibles"
+
+[[caso]]
+id = "CP-E2E-06"
+tipo = "sistema"
+tecnica = "interfaz (API) en navegador (Selenium)"
+modo = "automatico"
+descripcion = "Swagger UI lista los 4 endpoints de la API"
+entrada = "GET /docs"
+pasos = "1) levantar uvicorn qualityops.api:app  2) Chrome abre /docs  3) leer las operaciones"
+esperado = "GET /salud, GET /version, POST /gate y GET /metricas"
+
+[[caso]]
+id = "CP-E2E-07"
+tipo = "sistema"
+tecnica = "interfaz (API) en navegador (Selenium)"
+modo = "automatico"
+descripcion = "«Try it out» de Swagger sobre GET /salud responde 200"
+entrada = "GET /salud desde Swagger"
+pasos = "1) expandir /salud  2) Try it out  3) Execute  4) leer el código HTTP"
+esperado = "Código 200"
+
+[[caso]]
+id = "CP-E2E-08"
+tipo = "sistema"
+tecnica = "interfaz (API) en navegador (Selenium)"
+modo = "automatico"
+descripcion = "GET /salud abierto en el navegador devuelve JSON con estado ok"
+entrada = "URL /salud"
+pasos = "1) Chrome abre /salud  2) leer el JSON del cuerpo"
+esperado = "estado = ok, servicio = qualityops-api"

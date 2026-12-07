@@ -87,7 +87,7 @@ def test_resultado_obtenido_de_un_caso():
 def test_cada_caso_automatico_tiene_su_prueba():
     """Todo caso automático del catálogo apunta a una prueba que existe (el catálogo no miente)."""
     from pathlib import Path
-    texto = "\n".join(p.read_text(encoding="utf-8") for p in Path(__file__).parent.glob("test_*.py"))
+    texto = "\n".join(p.read_text(encoding="utf-8") for p in Path(__file__).parent.rglob("test_*.py"))  # incluye tests/e2e
     casos = centro_pruebas.cargar_catalogo()
     assert len(casos) >= 40
     for caso in casos:
