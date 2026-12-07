@@ -24,6 +24,13 @@ Cada versión etiquetada (`vX.Y.Z`) se considera "producción" para las métrica
 
 ## [Sin publicar]
 
+### T35 (2026-12-06)
+- Análisis estático con SonarQube Cloud en el CI (D27) y pruebas E2E con Selenium (8 casos, D28).
+- Corregido defecto 9: la API reportaba la versión 0.1.0.
+- Corregido defecto 10: la severidad y la fase de los defectos se perdían con «Refs #N» (D29).
+- Dashboard: `width="stretch"` en lugar de `use_container_width` (obsoleto).
+- Informe técnico de calidad y presentación ejecutiva (docs/reporte).
+
 ### Añadido
 - Estructura inicial del repositorio, README con convención de trabajo y `.gitignore`.
 - Matriz viva de cumplimiento, registro de normas, decisiones, evidencias y bitácora de IA.

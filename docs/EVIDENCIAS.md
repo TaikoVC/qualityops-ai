@@ -117,3 +117,17 @@ Nombre de archivo: `evidence/E##_descripcion_AAAA-MM-DD_HHMM.png`. Una fila por 
 | E33g | Defecto 8 encontrado en prueba manual: el servicio no volvió tras arrancar el contenedor | `evidence/E33g_defecto8_arranque_no_recupera_2026-11-14.png` | 2026-11-14 | T30 | Pruebas manuales |
 | E34d | Suite automatizada completa en la laptop: 122 passed, 5 skipped; ruff limpio | `evidence/E34d_pytest_suite_completa_ruff_2026-11-14.png` | 2026-11-14 | T30 | Pruebas automatizadas |
 | E35 | Reporte de pruebas, hipervisor y seguridad (versión final del autor) | `docs/reporte/RA_Reporte_Pruebas_Ivan_Valle.docx` | 2026-11-14 | T30 | Pruebas, hipervisor y seguridad |
+| E36a | Primera ejecución E2E: 7/8, CP-E2E-07 falla (leía «Code») | `evidence/E36a_pytest_e2e_7_de_8_cp07_falla_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36a2 | Resumen de la primera ejecución E2E | `evidence/E36a2_pytest_e2e_resumen_cp07_falla_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36b | Suite completa antes de la corrección: 132 passed, 1 failed | `evidence/E36b_pytest_suite_132_passed_1_failed_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36c | Pruebas E2E con Selenium: 8 passed en 42.92 s | `evidence/E36c_pytest_e2e_8_passed_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36d | Defecto 9: __version__ 0.1.0 → 1.1.0 (git diff) | `evidence/E36d_defecto9_version_0.1.0_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36e | Capturas tomadas por Selenium en cada caso CP-E2E-01 a 08 | `evidence/E36e_CP-E2E-0*_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36f | Suite completa: 135 passed, 5 skipped; ruff limpio | `evidence/E36f_pytest_135_passed_ruff_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36g | Defecto 10: %(trailers) vacío en e76f43c por «Refs #30» | `evidence/E36g_defecto10_trailers_vacios_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E36h | Motor, quality gate APROBADO e informe en 8c5f00f | `evidence/E36h_motor_gate_informe_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E37a | PR #53 en rojo por el Quality Gate de SonarQube | `evidence/E37a_actions_pr53_sonar_rojo_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E37a2 | Log: QUALITY GATE STATUS: FAILED (cobertura nueva 54.5 %) | `evidence/E37a2_actions_sonar_quality_gate_failed_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E37b | Log: QUALITY GATE STATUS: PASSED (93.8 % cobertura nueva, 0 issues, 0 hotspots) | `evidence/E37b_sonar_quality_gate_pr53_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E37c | PR #53 en verde: quality gate APROBADO (136/141, 85.02 %) | `evidence/E37c_actions_pr53_verde_gate_aprobado_2026-12-06.png` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |
+| E38 | Informe técnico de calidad y presentación ejecutiva | `docs/reporte/Informe_Tecnico_Calidad_QualityOps_Ivan_Valle.docx, .pptx` | 2026-12-06 | T35 / PR #53 | SonarQube, Selenium, informe técnico |

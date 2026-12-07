@@ -50,5 +50,15 @@
 | PRO-02 | Commits por cambio | Git + PR con merge commit + Conventional Commits | E00c, E02b, E15c; tabla de PRs (cap. 8.2) | Mensajes con ID de tarea | ✅ |
 | PRO-03 | Evidencia por sprint | `docs/EVIDENCIAS.md` | E00–E20l; E14 = E20g (matriz calculada por el dashboard) | E01–E14 con archivo y fecha | ✅ |
 | PRO-04 | Bitácora de IA | `docs/AI_LOG.md` (incluye errores de la IA y su corrección) | `docs/AI_LOG.md` | Entradas por sprint | ✅ |
+| INF-01 | Informe técnico con portada, índice, imágenes explicadas, conclusión y referencias | Plantilla UTCJ, generado con docs/reporte/t35 | E38 | Estructura completa | ✅ |
+| INF-02 | Informe de calidad de al menos 10 puntos | 9 capítulos + introducción, conclusión y referencias | E38 | ≥ 10 puntos | ✅ |
+| INF-03 | Datos generales y alcance | Cap. 1 del informe | E38 | Sistema, versión, fechas, entorno, módulos | ✅ |
+| INF-04 | Objetivos, criterios de aceptación y marcos (ISO 25010/25040, CMMI) | Cap. 2 | E38 | Criterios medibles y marcos aplicados | ✅ |
+| INF-05 | SonarQube | sonar-project.properties + paso en ci.yml | E37a, E37a2, E37b | Quality Gate aprobado en PR | ✅ |
+| INF-06 | Selenium | tests/e2e (8 casos, POM) | E36a, E36c, E36e | 8/8 en navegador real | ✅ |
+| INF-07 | Resultados de pruebas y revisiones | Cap. 6 | E36f, E36h | Aprobados, fallidos y bloqueados | ✅ |
+| INF-08 | Métricas clave (cobertura, densidad, MTTR, umbrales) | Cap. 7 | E36h | Valores reales contra umbral | ✅ |
+| INF-09 | Dictamen go/no-go, riesgos y acciones | Cap. 8 y 9 | E38 | Dictamen con criterios | ✅ |
+| INF-10 | Presentación ejecutiva | Presentacion_Ejecutiva_QualityOps_Ivan_Valle.pptx | E38 | 10 diapositivas | ✅ |
 
-**Grado de cumplimiento actual:** 42 / 44 (95.5 %) Cumple · 2 en progreso. Nada se marca Cumple hasta tener evidencia.
+**Grado de cumplimiento actual:** 52 / 54 (96.3 %) Cumple · 2 en progreso (PRG-09, MET-R3).
