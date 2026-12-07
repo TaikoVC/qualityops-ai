@@ -70,3 +70,27 @@ def test_salida_de_comandos_con_acentos_en_windows(monkeypatch):
     monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
     proceso = _correr("hipervisor", "--help")
     assert proceso.returncode == 0 and "también" in proceso.stdout
+
+
+def test_cp_usa_04_resultados_guardados_se_muestran_en_cada_pestana(reportes_de_ejemplo):
+    """Con resultados previos (gate, casos, seguridad e hipervisor) cada pestaña los presenta sin errores."""
+    carpeta = reportes_de_ejemplo
+    escribir = lambda nombre, datos: (carpeta / nombre).write_text(json.dumps(datos), encoding="utf-8")
+    escribir("gate.json", {"aprobado": True, "criterios": [{"criterio": "Cobertura", "cumple": True}]})
+    escribir("casos_prueba.json", {"tipo": "humo", "resumen": {"total": 1, "aprobada": 1, "fallida": 0, "error": 0,
+                                                               "omitida": 0},
+                                   "casos": [{"estado": "pasa", "id": "CP-API-01", "tipo": "componente", "tecnica": "humo",
+                                              "descripcion": "d", "entrada": "e", "pasos": "p", "esperado": "x",
+                                              "obtenido": "1/1"}]})
+    escribir("seguridad.json", {"gate": {"aprobado": False, "criterios": [{"criterio": "Bandit", "cumple": False}]},
+                                "codigo": [{"id": "B310", "severidad": "MEDIUM"}],
+                                "dependencias": [{"paquete": "pillow", "id": "CVE-0"}], "secretos": [],
+                                "ia": {"fuente": "reglas", "texto": "Corregir B310.", "ids_no_verificados": ["B999"]}})
+    escribir("hipervisor.json", {"ok": True, "proxmox": {"version": "9.2.2"}, "nodo": "pve", "vmid": 200,
+                                 "generado": "2026-12-06", "verificaciones": [{"ok": True, "verificacion": "API",
+                                                                               "detalle": "200"}]})
+    app = AppTest.from_file(str(APP), default_timeout=60).run()
+    assert not app.exception
+    textos = " ".join(m.value for m in app.markdown)
+    assert "Última ejecución" in textos and "BLOQUEADO" in textos and "COMUNICACIÓN VERIFICADA" in textos
+    assert any("B999" in w.value for w in app.warning)
