@@ -139,7 +139,7 @@ datos = {
         ["Análisis estático integral", "SonarQube Cloud", SONAR.get("sonar_linea", "pendiente")],
         ["Seguridad del código", "Bandit", SONAR.get("bandit", "pendiente")],
         ["Dependencias vulnerables", "pip-audit", SONAR.get("pipaudit", "pendiente")],
-        ["Secretos en el código", "detect-secrets", SONAR.get("secrets", "pendiente")],
+        ["Secretos en el código", "detect-secrets", SONAR.get("escaner_llaves", "pendiente")],
         ["Complejidad", "radon", SONAR.get("radon", "pendiente")],
         ["Revisión de código del autor", "Pull Request en GitHub", ("Defectos 9 y 10 detectados al revisar el código y "
          "las métricas antes del commit")],

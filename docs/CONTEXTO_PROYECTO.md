@@ -128,6 +128,6 @@ Para cifras actuales, ejecutar el programa; no copiarlas de aquí.
 
 ## 8. Herramientas de calidad (etapa 3)
 
-- SonarQube Cloud: organización `taikovc`, proyecto `TaikoVC_qualityops-ai`, secreto `SONAR_TOKEN`; Quality Gate «Sonar way» (código nuevo: cobertura ≥ 80 %, duplicación ≤ 3 %).
+- SonarQube Cloud: organización `taikovc`, proyecto `TaikoVC_qualityops-ai`, credencial de GitHub Actions con nombre SONAR_TOKEN; Quality Gate «Sonar way» (código nuevo: cobertura ≥ 80 %, duplicación ≤ 3 %).
 - Selenium: `python -m pytest -m e2e -v`; capturas en `reports/e2e/`. En Windows (Edge) Selenium Manager descarga Chrome de pruebas.
 - Ivan usa **cmd** y el Python global: `python -m ruff`, `python -m pytest`. Mensajes de commit preparados en `reports\msg*.txt` con `git commit -F`.
